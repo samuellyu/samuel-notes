@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
+import { MethodLab } from '@/components/method-lab';
 import { notes } from '@/lib/notes';
 import { notesZh, noteStatusZh } from '@/lib/notes-zh';
 
@@ -13,13 +14,14 @@ const content = {
     context: 'Systems · AI · Delivery',
     rail: 'FIELD NOTES',
     volume: 'VOL. 01',
-    overline: 'On systems, decisions, and the work between them',
+    overline: 'Field notes on AI and complex systems',
     title: ['Making complexity', 'legible.'],
     coverSummary:
-      'Practical frameworks for turning complex systems, AI initiatives, and multi-team delivery into work people can understand, operate, and improve.',
-    readIssue: 'Read this issue',
+      'When should an AI assistant hand a question to a person? Who can call off a launch? I write about decisions like these and the evidence that helps a team make them.',
+    readIssue: 'Read the lead story',
+    exploreMethods: 'Explore the diagrams',
     avatarAlt: 'Editorial illustrated portrait of Samuel',
-    avatarCaption: 'Illustrated profile · details abstracted',
+    avatarCaption: 'Author of these notes',
     issueLabel: 'In this issue',
     issueTopics: [
       'Complex systems',
@@ -31,101 +33,87 @@ const content = {
     readingTime: 'Reading time',
     noteLabel: 'Note',
     indexLabel: 'The index',
-    indexTitle: 'Notes for complex work',
+    indexTitle: 'What are you working on?',
     indexDescription:
-      'Projects become more useful when their lessons can travel. These notes turn experience into questions, checklists, and operating models without exposing the work behind them.',
-    collectionEyebrow: 'Continue beyond this issue',
-    collectionTitle: 'Browse the full notes collection',
-    frameworkSection: 'Inside the lead story',
-    frameworkOverline: 'FRAMEWORK 01 · GO-LIVE READINESS',
-    frameworkTitle: 'Five questions before the switch.',
-    frameworkDescription:
-      'A compact review sequence for complex operating environments. It asks what must work together before a launch can be called ready.',
-    checkLabel: 'Check',
-    continueNote: 'Continue with Note',
+      'Planning a launch? Start with Note 01. Reviewing an AI assistant? Try Note 03. Each note ends with something you can try with your team.',
+    collectionEyebrow: 'Reading guide',
+    collectionTitle: 'Find a note for your next review',
     approachLabel: 'A working principle',
     quote:
-      '“A system is not ready when the software works. It is ready when people, interfaces, decisions, and fallback paths work together.”',
+      '“Before a launch, ask the person on call to walk you through the first thing they would do if it failed.”',
     principleLabel: 'Principle',
     principles: [
       {
         number: '01',
-        title: 'Clarity before velocity',
-        copy: 'Speed compounds only after scope, ownership, and decisions are visible.',
+        title: 'Give the decision an owner',
+        copy: 'Before a review, write down the choice the team needs to make and who can make it.',
       },
       {
         number: '02',
-        title: 'Interfaces are responsibilities',
-        copy: 'An interface is both a technical contract and an organizational boundary.',
+        title: 'Check both ends of a handoff',
+        copy: 'Ask the receiving team to show how it knows a delivery arrived intact.',
       },
       {
         number: '03',
-        title: 'Operations are part of design',
-        copy: 'Delivery is incomplete until the people running the system can recover it.',
+        title: 'Rehearse recovery',
+        copy: 'Give the on-call team a failed case to work through with the tools and permissions it will actually have.',
       },
     ],
     aboutLabel: 'About this journal',
-    aboutTitle: 'Useful ideas, with the identifying details removed.',
+    aboutTitle: 'Why I keep these notes',
     aboutCopy:
-      'Samuel writes about making complex work manageable. These notes distill practical experience into reusable frameworks while deliberately leaving out company histories, client names, and project-specific information.',
-    aboutLink: 'Read the public profile',
+      'A missing citation and a missed handoff have something in common. Someone has to decide whether to keep going. I collect questions that help the person making that call.',
+    aboutLink: 'About Samuel',
   },
   zh: {
     edition: '第 01 期',
     context: '系统 · AI · 交付',
     rail: '工作笔记',
     volume: '第 01 卷',
-    overline: '关于系统、决策，以及两者之间的工作',
-    title: ['让复杂', '清晰可见。'],
+    overline: 'AI 与复杂系统的实践笔记',
+    title: ['把复杂的事', '讲清楚。'],
     coverSummary:
-      '用实用框架梳理复杂系统、AI 项目与跨团队交付，让工作更容易被理解、运营和持续改进。',
-    readIssue: '阅读本期',
+      'AI 助手遇到什么问题该请人复核？几个系统一起上线，谁有权喊停？这些笔记写给要做决定的人，也讲清楚做决定前可以查什么。',
+    readIssue: '读本期头条',
+    exploreMethods: '查看方法图解',
     avatarAlt: 'Samuel 的编辑风格插画头像',
-    avatarCaption: '插画头像 · 识别细节已抽象化',
+    avatarCaption: '笔记作者',
     issueLabel: '本期内容',
     issueTopics: ['复杂系统', 'AI 交付', '数据治理', '项目运营'],
     leadLabel: '本期头条',
     readingTime: '阅读时间',
     noteLabel: '笔记',
     indexLabel: '内容目录',
-    indexTitle: '复杂工作的方法笔记',
+    indexTitle: '你正在解决什么问题？',
     indexDescription:
-      '当经验能够脱离具体项目继续复用，它才会变得更有价值。这里把实践转化为问题、检查清单和运行模型，同时隐去可识别的项目细节。',
-    collectionEyebrow: '继续阅读',
-    collectionTitle: '浏览全部中文笔记',
-    frameworkSection: '头条文章内容预览',
-    frameworkOverline: '框架 01 · 上线准备度',
-    frameworkTitle: '切换上线前的五个问题。',
-    frameworkDescription:
-      '一套面向复杂运营环境的简洁检查顺序，用来确认系统上线前必须协同工作的关键部分。',
-    checkLabel: '检查',
-    continueNote: '继续阅读笔记',
+      '准备上线，可以从笔记 01 开始。正在评估 AI 助手，可以先看笔记 03。每篇结尾都有一件可以和团队一起试的小事。',
+    collectionEyebrow: '阅读指南',
+    collectionTitle: '为下一次评审选一篇笔记',
     approachLabel: '一项工作原则',
-    quote:
-      '“软件能够运行，并不代表系统已经准备就绪。只有人员、接口、决策与回退路径能够共同运转，系统才真正具备上线条件。”',
+    quote: '“上线前，问问值班同事，万一切换失败，你第一步会做什么？”',
     principleLabel: '原则',
     principles: [
       {
         number: '01',
-        title: '先清晰，再提速',
-        copy: '只有范围、责任与决策变得可见，速度才会形成正向积累。',
+        title: '先说清谁来决定',
+        copy: '评审前写下这次要定哪件事，谁有权拍板。',
       },
       {
         number: '02',
-        title: '接口也是责任边界',
-        copy: '接口既是技术约定，也是组织之间的责任边界。',
+        title: '交接要看接收端',
+        copy: '请接收方演示一下，他们怎么知道交付的东西收到了，而且是完整的。',
       },
       {
         number: '03',
-        title: '运营本身就是设计的一部分',
-        copy: '只有实际运营系统的人能够处理异常并完成恢复，交付才算真正完成。',
+        title: '恢复要亲手演练',
+        copy: '让值班同事用上线后实际拥有的工具和权限，走一遍故障处理流程。',
       },
     ],
     aboutLabel: '关于这份笔记',
-    aboutTitle: '保留有用的观点，隐去可识别的细节。',
+    aboutTitle: '我为什么写这些笔记',
     aboutCopy:
-      'Samuel 关注如何让复杂工作变得可理解、可运营、可改进。这里保留可复用的框架与思考，同时主动省略公司、客户、项目名称及其他具体信息。',
-    aboutLink: '查看公开简介',
+      'AI 回答找不到出处，交接时等不到对方确认，看起来是两件事，却都需要有人决定还要不要往下走。我想把有助于做判断的问题记下来，留给下一次遇到它的人。',
+    aboutLink: '关于 Samuel',
   },
 } as const;
 
@@ -137,7 +125,6 @@ export function HomePage({ locale }: { locale: HomeLocale }) {
     statusLabel: locale === 'zh' ? noteStatusZh[note.status] : note.status,
   }));
   const leadNote = localizedNotes[0];
-  const steps = leadNote.sections;
   const notesPath = locale === 'zh' ? '/zh/notes' : '/notes';
   const aboutPath = locale === 'zh' ? '/zh/about' : '/about';
 
@@ -169,9 +156,14 @@ export function HomePage({ locale }: { locale: HomeLocale }) {
           </h1>
           <div className="cover-summary">
             <p>{copy.coverSummary}</p>
-            <a className="text-link" href="#index">
-              {copy.readIssue} <ArrowDown aria-hidden="true" size={16} />
-            </a>
+            <div className="cover-reading-links">
+              <a className="text-link" href="#index">
+                {copy.readIssue} <ArrowDown aria-hidden="true" size={16} />
+              </a>
+              <a className="cover-method-link" href="#framework">
+                {copy.exploreMethods} <ArrowDown aria-hidden="true" size={14} />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -248,6 +240,8 @@ export function HomePage({ locale }: { locale: HomeLocale }) {
         </div>
       </section>
 
+      <MethodLab locale={locale} />
+
       <section className="journal-index" aria-labelledby="journal-title">
         <div className="index-heading">
           <p className="micro-heading">{copy.indexLabel}</p>
@@ -280,48 +274,6 @@ export function HomePage({ locale }: { locale: HomeLocale }) {
           <strong>{copy.collectionTitle}</strong>
           <ArrowUpRight aria-hidden="true" size={24} />
         </a>
-      </section>
-
-      <section className="framework-panel" id="framework">
-        <div className="framework-inner">
-          <div className="section-bar framework-section-bar">
-            <span>{copy.frameworkSection}</span>
-            <span>
-              {copy.noteLabel} {leadNote.number} · {leadNote.readingTime}
-            </span>
-          </div>
-
-          <header className="framework-intro">
-            <div>
-              <p className="overline">{copy.frameworkOverline}</p>
-              <h2>{copy.frameworkTitle}</h2>
-            </div>
-            <p>{copy.frameworkDescription}</p>
-          </header>
-
-          <div className="readiness-list">
-            {steps.map((step) => (
-              <article key={step.number}>
-                <span>
-                  {copy.checkLabel} {step.number}
-                </span>
-                <h3>{step.title}</h3>
-                <p>{step.copy}</p>
-              </article>
-            ))}
-          </div>
-
-          <a
-            className="framework-read-link"
-            href={`${notesPath}/${leadNote.slug}`}
-          >
-            <span>
-              {copy.continueNote} {leadNote.number}
-            </span>
-            <strong>{leadNote.title}</strong>
-            <ArrowUpRight aria-hidden="true" size={24} />
-          </a>
-        </div>
       </section>
 
       <section className="approach-section" id="approach">

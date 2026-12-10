@@ -8,116 +8,88 @@ type AboutLocale = 'en' | 'zh';
 const content = {
   en: {
     edition: 'About',
-    context: 'A limited public profile',
-    avatarAlt: 'Editorial illustrated portrait of Samuel',
-    avatarCaption: 'Illustrated profile · identifying details abstracted',
+    context: 'A note from Samuel',
+    avatarAlt: 'Illustrated portrait of Samuel',
+    avatarCaption: 'Author',
     overline: 'ABOUT THIS JOURNAL',
-    title: ['A small public surface', 'for useful ideas.'],
+    title: ['Who makes', 'the call?'],
     introduction:
-      'Samuel writes about making complex work understandable, operable, and easier to improve. The emphasis is on reusable questions and working models—not a detailed personal history.',
-    boundaryLabel: 'The public boundary',
-    boundaryTitle: 'Enough context to understand the work.',
-    includedLabel: '01 · INCLUDED',
-    includedTitle: 'What appears here',
-    included: [
-      'Reusable frameworks and checklists',
-      'General operating principles',
-      'Questions for complex decisions',
-      'Selected professional themes',
-    ],
-    omittedLabel: '02 · OMITTED',
-    omittedTitle: 'What stays private',
-    omitted: [
-      'Company, client, and colleague names',
-      'Specific project titles and commercial terms',
-      'Internal documents, data, and timelines',
-      'Detailed personal and location information',
-    ],
-    areasLabel: 'Working areas',
-    areasTitle: 'Four recurring themes',
+      'I’m Samuel. An AI assistant can quote a policy word for word and still give the wrong advice if the policy has changed. What catches that mistake, and who can correct it? I write about questions like these in AI, software launches, data and team handoffs.',
+    areasLabel: 'Inside the notes',
+    areasTitle: 'Questions I come back to',
     areasCopy:
-      'The site is organized around questions that remain useful even when the original setting is removed.',
-    areaLabel: 'Area',
+      'Each question leads to a note you can use in a review with your team.',
+    areaLabel: 'Topic',
     areas: [
       {
         number: '01',
-        title: 'Complex systems',
-        copy: 'Making interfaces, dependencies, risks, and operating choices easier to see.',
+        title: 'AI answers',
+        slug: 'enterprise-rag-readiness',
+        copy: 'When two sources disagree, what should the assistant tell the reader?',
       },
       {
         number: '02',
-        title: 'AI delivery',
-        copy: 'Connecting useful AI capabilities with evidence, governance, and real ownership.',
+        title: 'System launches',
+        slug: 'multi-system-go-live',
+        copy: 'If a handoff fails halfway through a launch, who can pause it and how will the team recover?',
       },
       {
         number: '03',
-        title: 'Data and decisions',
-        copy: 'Turning data quality, signals, and thresholds into better operating decisions.',
+        title: 'Data definitions',
+        slug: 'data-governance-operating-model',
+        copy: 'When two teams count an order differently, who decides which definition a report should use?',
       },
       {
         number: '04',
-        title: 'Program operations',
-        copy: 'Designing practical rhythms for cross-team delivery, escalation, and recovery.',
+        title: 'Team handoffs',
+        slug: 'cross-team-delivery',
+        copy: 'Before one team marks its work complete, how does the next team check that it can take over?',
       },
     ],
-    continueLabel: 'Continue to the public collection',
-    continueTitle: 'Read the field notes',
+    continueLabel: 'The collection',
+    continueTitle: 'Browse all field notes',
   },
   zh: {
     edition: '关于',
-    context: '有限的公开简介',
-    avatarAlt: 'Samuel 的编辑风格插画头像',
-    avatarCaption: '插画头像 · 识别细节已抽象化',
+    context: '作者自述',
+    avatarAlt: 'Samuel 的插画头像',
+    avatarCaption: '作者',
     overline: '关于这份笔记',
-    title: ['有限的公开信息', '保留有用的观点。'],
+    title: ['这件事，', '谁来决定？'],
     introduction:
-      'Samuel 关注如何让复杂工作更容易被理解、运营和持续改进。这里强调可复用的问题与工作模型，而不是一份详细的个人履历。',
-    boundaryLabel: '公开信息边界',
-    boundaryTitle: '只提供理解这些工作所需的背景。',
-    includedLabel: '01 · 公开内容',
-    includedTitle: '这里会出现什么',
-    included: [
-      '可复用的框架与检查清单',
-      '通用的运营原则',
-      '面向复杂决策的问题',
-      '经过选择的专业主题',
-    ],
-    omittedLabel: '02 · 保持私密',
-    omittedTitle: '哪些信息不会公开',
-    omitted: [
-      '公司、客户与同事姓名',
-      '具体项目名称与商业条款',
-      '内部文档、数据与时间安排',
-      '详细的个人信息与位置信息',
-    ],
-    areasLabel: '关注领域',
-    areasTitle: '四个反复出现的主题',
-    areasCopy: '网站围绕那些即使移除原始场景，仍然具有复用价值的问题进行组织。',
-    areaLabel: '领域',
+      '我是 Samuel。AI 助手可以一字不差地引用一条规定，但如果规定已经过期，它仍会给出错误的建议。这样的错怎么发现，又由谁纠正？我写 AI 应用、系统上线、数据治理和团队交接，关心的都是这类具体问题。',
+    areasLabel: '笔记选读',
+    areasTitle: '我常问的几个问题',
+    areasCopy: '每个问题都对应一篇笔记。挑一篇，带到下一次团队评审里试试。',
+    areaLabel: '话题',
     areas: [
       {
         number: '01',
-        title: '复杂系统',
-        copy: '让接口、依赖、风险和运营选择变得更容易被看见。',
+        title: 'AI 回答',
+        slug: 'enterprise-rag-readiness',
+        copy: '两份资料的说法不一致时，AI 助手该怎样回答提问的人？',
       },
       {
         number: '02',
-        title: 'AI 交付',
-        copy: '把有用的 AI 能力与证据、治理和真实责任连接起来。',
+        title: '系统上线',
+        slug: 'multi-system-go-live',
+        copy: '系统切换到一半，交接失败了。谁有权叫停，团队怎样恢复服务？',
       },
       {
         number: '03',
-        title: '数据与决策',
-        copy: '把数据质量、信号和阈值转化为更好的运营决策。',
+        title: '数据口径',
+        slug: 'data-governance-operating-model',
+        copy: '两个团队统计订单的方法不同，谁能决定一份报表该用哪种口径？',
       },
       {
         number: '04',
-        title: '项目运营',
-        copy: '为跨团队交付、升级和恢复设计可持续的工作节奏。',
+        title: '团队交接',
+        slug: 'cross-team-delivery',
+        copy: '交付方准备结项时，接手的团队怎么确认自己已经能继续往下做？',
       },
     ],
-    continueLabel: '继续浏览公开内容',
-    continueTitle: '阅读工作笔记',
+    continueLabel: '笔记目录',
+    continueTitle: '浏览全部笔记',
   },
 } as const;
 
@@ -165,34 +137,10 @@ export function AboutPage({ locale }: { locale: AboutLocale }) {
         </div>
       </section>
 
-      <section className="public-boundary" aria-labelledby="boundary-title">
-        <header>
-          <p className="micro-heading">{copy.boundaryLabel}</p>
-          <h2 id="boundary-title">{copy.boundaryTitle}</h2>
-        </header>
-        <div className="boundary-columns">
-          <article>
-            <span>{copy.includedLabel}</span>
-            <h3>{copy.includedTitle}</h3>
-            <ul>
-              {copy.included.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-          <article>
-            <span>{copy.omittedLabel}</span>
-            <h3>{copy.omittedTitle}</h3>
-            <ul>
-              {copy.omitted.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section className="working-areas" aria-labelledby="working-areas-title">
+      <section
+        className="working-areas mt-12"
+        aria-labelledby="working-areas-title"
+      >
         <header className="directory-heading">
           <p className="micro-heading">{copy.areasLabel}</p>
           <h2 id="working-areas-title">{copy.areasTitle}</h2>
@@ -204,7 +152,19 @@ export function AboutPage({ locale }: { locale: AboutLocale }) {
               <span>
                 {copy.areaLabel} {area.number}
               </span>
-              <h3>{area.title}</h3>
+              <h3>
+                <a
+                  className="hover:underline underline-offset-4"
+                  href={`${notesPath}/${area.slug}`}
+                >
+                  {area.title}{' '}
+                  <ArrowUpRight
+                    className="inline-block"
+                    size={18}
+                    aria-hidden="true"
+                  />
+                </a>
+              </h3>
               <p>{area.copy}</p>
             </article>
           ))}

@@ -1,6 +1,8 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
+import { MethodDiagramPlayer } from '@/components/method-diagram';
+import { getMethodDiagram } from '@/lib/method-diagrams';
 import type { FieldNote } from '@/lib/notes';
 import { noteStatusZh } from '@/lib/notes-zh';
 
@@ -12,14 +14,13 @@ const content = {
     allNotes: 'All notes',
     format: 'Format',
     readingTime: 'Reading time',
-    edition: 'Edition',
-    publicNote: 'Public note',
-    privacy:
-      'This essay is intentionally abstracted. Organizations, people, commercial details, and project identifiers have been removed.',
+    edition: 'Last revised',
     contents: 'In this note',
+    diagram: 'Diagram',
+    explore: 'Explore the method',
     section: 'Section',
     centralIdea: 'The central idea',
-    takeaway: 'Working takeaway',
+    takeaway: 'Try it',
     nextNote: 'Next note',
   },
   zh: {
@@ -27,13 +28,13 @@ const content = {
     allNotes: '全部笔记',
     format: '类型',
     readingTime: '阅读时间',
-    edition: '版本',
-    publicNote: '公开笔记',
-    privacy: '本文已主动抽象处理，机构、人物、商业细节和具体项目标识均已移除。',
+    edition: '最近修订',
     contents: '本文目录',
+    diagram: '图解',
+    explore: '逐步查看图解',
     section: '章节',
     centralIdea: '核心观点',
-    takeaway: '工作结论',
+    takeaway: '动手试试',
     nextNote: '下一篇笔记',
   },
 } as const;
@@ -50,6 +51,7 @@ export function NoteArticlePage({
   const copy = content[locale];
   const isChinese = locale === 'zh';
   const notesPath = isChinese ? '/zh/notes' : '/notes';
+  const diagram = getMethodDiagram(note.slug);
 
   return (
     <main
@@ -94,15 +96,18 @@ export function NoteArticlePage({
           </dl>
         </header>
 
-        <div className="privacy-strip">
-          <span>{copy.publicNote}</span>
-          <p>{copy.privacy}</p>
-        </div>
-
         <div className="article-layout">
           <aside className="article-aside" aria-label={copy.contents}>
             <p className="micro-heading">{copy.contents}</p>
             <ol>
+              {diagram && (
+                <li>
+                  <a href={`#method-${diagram.slug}`}>
+                    <span>{copy.diagram}</span>
+                    {copy.explore}
+                  </a>
+                </li>
+              )}
               {note.sections.map((section) => (
                 <li key={section.number}>
                   <a href={`#section-${section.number.toLowerCase()}`}>
@@ -121,6 +126,10 @@ export function NoteArticlePage({
               <p className="micro-heading">{copy.centralIdea}</p>
               <p>{note.thesis}</p>
             </section>
+
+            {diagram && (
+              <MethodDiagramPlayer diagram={diagram} locale={locale} />
+            )}
 
             {note.sections.map((section) => (
               <section

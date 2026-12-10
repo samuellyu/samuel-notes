@@ -28,7 +28,10 @@ export function SiteHeader({
         </span>
       </a>
 
-      <div className="issue-meta" aria-label="Publication context">
+      <div
+        className="issue-meta"
+        aria-label={isChinese ? '本期信息' : 'Publication context'}
+      >
         <span>{edition}</span>
         <span>{context}</span>
       </div>

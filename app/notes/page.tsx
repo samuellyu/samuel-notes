@@ -4,7 +4,7 @@ import { NotesIndexPage } from '@/components/notes-index-page';
 export const metadata: Metadata = {
   title: 'Notes — Samuel',
   description:
-    'Reusable questions, frameworks, and operating models for complex systems, AI, data, and delivery.',
+    'Find a note for your next review, from checking the source of an AI answer to rehearsing a launch or handing a system over.',
   alternates: {
     canonical: '/notes',
     languages: { en: '/notes', 'zh-CN': '/zh/notes' },

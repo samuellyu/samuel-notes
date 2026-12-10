@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './method-diagrams.css';
 
 export const metadata: Metadata = {
-  title: 'Samuel — Independent Field Notes',
+  title: 'Samuel Notes — AI and Complex Systems',
   description:
-    'Practical frameworks for complex systems, AI delivery, data governance, and project operations.',
+    'Field notes by Samuel on AI delivery, complex systems, data governance and project operations. Explore the checks behind a launch, a handoff or an AI answer.',
   icons: {
     icon: '/favicon.svg',
   },

@@ -4,7 +4,7 @@ import { AboutPage } from '@/components/about-page';
 export const metadata: Metadata = {
   title: 'About — Samuel',
   description:
-    'A deliberately limited introduction to Samuel and the thinking behind Independent Field Notes.',
+    'Meet Samuel and explore the questions behind his field notes on AI, system launches and how teams make decisions.',
   alternates: {
     canonical: '/about',
     languages: { en: '/about', 'zh-CN': '/zh/about' },

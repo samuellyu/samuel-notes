@@ -8,41 +8,52 @@ type NotesLocale = 'en' | 'zh';
 
 const content = {
   en: {
-    edition: 'Public index',
-    context: 'Six field notes',
+    edition: 'Notes index',
     kicker: 'NOTES',
     volume: 'VOL. 01',
-    overline: 'A public index of reusable questions',
-    title: ['Ideas that can travel', 'without the details.'],
-    ruleLabel: 'Publication rule',
-    ruleCopy:
-      'Every note removes identifying organizations, people, commercial terms, and project-specific facts. Only the reusable reasoning remains.',
+    overline: 'Systems, AI and delivery',
+    title: ['Notes for', 'your next review.'],
+    guideLabel: 'Where to start',
+    guides: [
+      {
+        slug: 'enterprise-rag-readiness',
+        label: 'Can I trust this AI answer?',
+      },
+      {
+        slug: 'vendor-system-ownership',
+        label: 'Can we run the system after handover?',
+      },
+    ],
     featured: 'Featured note',
     readingSuffix: 'read',
     noteLabel: 'Note',
     collection: 'The collection',
-    collectionTitle: 'All field notes',
+    collectionTitle: 'More field notes',
     collectionCopy:
-      'Short essays and working frameworks, organized around the kinds of questions that recur across complex work.',
+      'Choose the note closest to a decision on your desk. In the diagram, select a step to see what to check and jump to the matching section.',
     readNote: 'Read note',
   },
   zh: {
-    edition: '公开目录',
-    context: '六篇工作笔记',
+    edition: '笔记目录',
     kicker: '笔记',
     volume: '第 01 卷',
-    overline: '可复用问题的公开目录',
-    title: ['可以脱离细节', '继续传播的观点。'],
-    ruleLabel: '发布原则',
-    ruleCopy:
-      '每篇笔记都会移除可识别的机构、人物、商业条款和具体项目信息，只保留能够复用的思考与方法。',
+    overline: '系统、AI 与交付',
+    title: ['下一次评审，', '该问什么？'],
+    guideLabel: '从手头的问题读起',
+    guides: [
+      { slug: 'enterprise-rag-readiness', label: 'AI 给的答案能信吗？' },
+      {
+        slug: 'vendor-system-ownership',
+        label: '供应商交接后，我们能独立运行系统吗？',
+      },
+    ],
     featured: '精选笔记',
-    readingSuffix: '阅读',
+    readingSuffix: '',
     noteLabel: '笔记',
-    collection: '全部内容',
-    collectionTitle: '全部工作笔记',
+    collection: '继续阅读',
+    collectionTitle: '更多工作笔记',
     collectionCopy:
-      '围绕复杂工作中反复出现的问题，整理成短文、检查清单和可直接使用的工作框架。',
+      '选一篇和眼下决策相关的笔记。在图解里点选一个步骤，先看要核对什么，再顺着链接读对应的章节。',
     readNote: '阅读笔记',
   },
 } as const;
@@ -62,7 +73,11 @@ export function NotesIndexPage({ locale }: { locale: NotesLocale }) {
     >
       <SiteHeader
         edition={copy.edition}
-        context={copy.context}
+        context={
+          isChinese
+            ? `${noteList.length} 篇工作笔记`
+            : `${noteList.length} field notes`
+        }
         locale={locale}
         showLanguageSwitch
         languagePaths={{ en: '/notes', zh: '/zh/notes' }}
@@ -80,9 +95,25 @@ export function NotesIndexPage({ locale }: { locale: NotesLocale }) {
             <em>{copy.title[1]}</em>
           </h1>
         </div>
-        <aside className="publication-rule">
-          <p className="micro-heading">{copy.ruleLabel}</p>
-          <p>{copy.ruleCopy}</p>
+        <aside
+          className="publication-rule"
+          aria-labelledby="reading-guide-label"
+        >
+          <p id="reading-guide-label" className="micro-heading">
+            {copy.guideLabel}
+          </p>
+          <ul className="my-0 grid list-none gap-3 p-0">
+            {copy.guides.map((guide) => (
+              <li key={guide.slug}>
+                <a
+                  className="inline-block py-1 underline decoration-1 underline-offset-4"
+                  href={`${notesPath}/${guide.slug}`}
+                >
+                  {guide.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </aside>
       </section>
 
