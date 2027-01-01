@@ -119,7 +119,7 @@ export function AboutPage({ locale }: { locale: AboutLocale }) {
             alt={copy.avatarAlt}
             width={640}
             height={640}
-            priority
+            preload
           />
           <div>
             <strong>Samuel</strong>

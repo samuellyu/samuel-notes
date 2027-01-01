@@ -175,7 +175,7 @@ export function HomePage({ locale }: { locale: HomeLocale }) {
                 alt={copy.avatarAlt}
                 width={640}
                 height={640}
-                priority
+                preload
               />
             </div>
             <figcaption>
